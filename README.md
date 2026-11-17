@@ -397,6 +397,12 @@ So if we can find faster SRAMs for example of 1ns for the page registers, this l
 
 ![29 MHz LM60 test results](LM60_AT_29MHZ_CLOCK.jpg)  
 
+# Now converting all CPLDs into Verilog  
+I have started to rewrite all CPLDs into Verilog, the Address bus driver is now done and fully tested in the REV3E system.
+I have uploaded the quartus project which has the verilog version as top design file.
+This is the address decoding version for sets 1,2,5 and 6 of SRAM.  
+I can provide others if you built the REV3E and need it, so please contact me for help.  
+
 Please also refer to the project forum linked below where I regularly document more details about the CPLD updates with sectional schematics to illustrate and explain the improvements made.  
 https://knaapic.nl/phpBB3/  
 The forum now runs separately from the website for better functionality.  
