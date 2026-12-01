@@ -397,12 +397,16 @@ So if we can find faster SRAMs for example of 1ns for the page registers, this l
 
 ![29 MHz LM60 test results](LM60_AT_29MHZ_CLOCK.jpg)  
 
-# Now converting all CPLDs into Verilog  
+# Now converting all CPLDs into Verilog (updated dec 1st, 2026)
 I have started to rewrite all CPLDs into Verilog, so far I have fully converted and verified:  
 - Address bus driver CPLD (version for sets 1256)
 - EMS Controller CPLD
+- IO decoder CPLD
+- System controller CPLD
 
 I have uploaded these quartus projects which have the verilog version as sole top design file.
+Check the forum linked below to see more detailed information of the design and the process of creating it.
+
 If anyone wants a different RAM set version of the Address bus driver CPLD in verilog, feel free to send me a message and I will provide it here.  
 
 Please also refer to the project forum linked below where I regularly document more details about the CPLD updates with sectional schematics to illustrate and explain the improvements made.  
@@ -425,4 +429,4 @@ Kind regards,
 
 Rodney
 
-Updated last on august 30th, 2026.
+Updated last on dec 1st, 2026.
