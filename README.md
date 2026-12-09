@@ -1,7 +1,22 @@
 # ATX-286AT-V3E-mainboard
 This project features the REV3E design for a 80286 ATX mainboard based on the IBM 5170 AT PC
 
-# Latest news - REV3E system is now running at 29MHz for XMS mode and 26MHz for EMS mode!  
+# Latest news - The REV3E System control is now converted into a new sequential model!  
+
+I have had plans to create a sequential system control model ever since I reverse engineered the 5170 in 2023.  
+At times I did some attempts to create this sequential model for 80286 system control but it always failed due to becoming unstable at a certain point.  
+
+Now with the recently developed extremely stable System controller, I have finally been able to do some much more detailed work to develop a new sequential System controller for the 80286 processor using a CPLD System controller.  
+
+It took about 65 separate design steps, and I was finally able to get the new sequential System controller design working completely stable in at least the same stability as the 29MHz System controller.  
+I found that I was now also able to change the clock frequency of the System controller in several occasions where the system just kept running while doing this.  
+
+During the tests above 29MHz CPU clock speed, when going up to 30MHz, I found that the VGA controller had issues keeping up with the Harris 80286, so I decided to test some new decoding logic which effectively splits the cycle handling between the main 16 bit RAM cycles and the VGA controller 16 bit RAM cycles. So I added one wait state to the VGA RAM cycles, and this immediately got me to a stable 30MHz operation of the system. So the system now is able to run at 30MHz completely stable after looking into the VGA controller cycles. The 80286 may still have higher speed capabilities. I found that the Harris 80286 itself remains stable even at 32 MHz, and it's the surrounding system like the VGA controller and IO timing which then starts to need some tweaking. So I suspect that after doing more tweaking, we may be able to go up to 32MHz if this works out.  
+
+This increasingly stable System controller now is really a pleasure to work with. I have added the programmable clock system which allows to change the clock speed to any value you like. For example the system can be slowed down to run at 4MHz CPU clock speed. And it's still the same REV3E stability as seen at 30MHz. I tried this out this morning and I found no issues at all. Before I had many points where the system would not initialize at certain frequencies, but I am now getting the feeling that this is much less an issue than before.
+
+I will be doing further development on the sequential model of the System controller to see if I could possibly reduce any further areas and move these onto the sequential model. The issue there is to derive control from the sequential basis, while at the same time keeping the very tight timing for that specific control as is needed by the System control areas that depend on that control. In many areas the control signals must be really tight on certain clock transitions which has been kind of a puzzle, hence the 64 project versions that I designed and tested in order to be able to get to the final stable model. As soon as I have the full further development done to such a level that I have checked and tried everything possible, I will then update the design into the verilog project and publish the updated System controller quartus project here on GitHub!  
+
 
 ![OLED Display](Clock_display.jpg)  
 
