@@ -2,6 +2,7 @@
 This project features the REV3E design for a 80286 ATX mainboard based on the IBM 5170 AT PC
 
 # Latest news - The REV3E System control is now converted into a new sequential model which is able to run at 30MHz clock speed!  
+![Speed test at 30MHz](LANDMARK_6_AT_30_MHZ.jpg)  
 
 I have had plans to create a sequential system control model ever since I reverse engineered the 5170 in 2023.  
 At times I did some attempts to create this sequential model for 80286 system control but it always failed due to becoming unstable at a certain point.  
