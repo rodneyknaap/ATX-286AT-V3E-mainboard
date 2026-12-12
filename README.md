@@ -16,8 +16,22 @@ During the tests above 29MHz CPU clock speed, when going up to 30MHz, I found th
 
 This increasingly stable System controller now is really a pleasure to work with. I have added the SI5351 programmable clock generator to the REV3E system, which allows me to change the clock speed to any value I like. For example the system can be slowed down to run at 4MHz CPU clock speed. And it's still the same REV3E stability as seen at 30MHz. I tried this out this morning and I found no issues at all. Before I had many points where the system would not initialize at certain frequencies, but I am now getting the feeling that this is much less an issue than I have seen before.
 
-I will be doing further development on the sequential model of the System controller to see if I could possibly reduce any further areas and move these onto the sequential model. The issue there is to derive control from the sequential basis, while at the same time keeping the very tight timing for that specific control as is needed by the System control areas that depend on that control. In many areas the control signals must be really tight on certain clock transitions which has been kind of a puzzle, hence the 64 project versions that I designed and tested in order to be able to get to the final stable model. As soon as I have the full further development done to such a level that I have checked and tried everything possible, I will then update the design into the verilog project and publish the updated System controller quartus project here on GitHub!  
+I will be doing further development on the sequential model of the System controller to see if I could possibly reduce any further areas and move these onto the sequential model. The issue there is to derive control from the sequential basis, while at the same time keeping the very tight timing for that specific control as is needed by the System control areas that depend on that control. In many areas the control signals must be really tight on certain clock transitions which has been kind of a puzzle, hence the 64 project versions that I designed and tested in order to be able to get to the final stable model. 
 
+As of 12-12-2026, I am a lot further in the sequential verilog design model.
+I have tried to run additional controls from the sequential basis registers and I was able to get all of this done at 29MHz, however I then found that when lowering the clock frequency, this was not functional below 27MHz.
+
+I found that keeping the CPU state machine and slowcycle switching register does make the entire System controller design much more resilient against clock variations.  Certain areas of the design work better the way they are than to derive them from the sequential shifter basis.
+Regardless, I have finally unraveled the data byte conversion timing and adapted it to a fully functional sequential design model.  
+
+It's a really important step forward for the REV4 projects.  
+
+In the latest design model, for now in BDF format, I have found that by splitting the 16 bit VGA cycles from the 16 bit system RAM cycles, and then adding one wait state to the VGA cycles, this made the whole System control largely immune to any clock changes within the clock range that the System controller is able to function in, which, with that design, is from 2MHz up to 30MHz. 30 MHz is reset proof and fully stable with VGA 2WS in the BDF version, and I am working on the verilog code by performing tests to attempt to find a verilog version which can function identically in that respect.  
+
+Currently I am transitioning the BDF version which is completely flexible in regards to the input clock into more and more verilog code block parts.
+So I want to determine, if possible, the "breaking" point where 30MHz becomes not reset-proof. Hopefully this can help me zoom into the area which has this effect on the compilation results. Otherwise, analyzing the compiled results is somewhat of a difficult task for humans. At least, in the form that is visible in quartus in the technology and RTL diagrams. Maybe I should try to output a verilog equivalent and then try to make that the sole top design file and recompile. That is another option to attempt to pinpoint the specific issue.   
+
+More details will follow!  
 
 ![OLED Display](Clock_display.jpg)  
 
